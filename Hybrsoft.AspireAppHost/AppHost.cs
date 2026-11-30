@@ -1,7 +1,7 @@
-using Projects;
-
 var builder = DistributedApplication.CreateBuilder(args);
 
-var api = builder.AddProject<Hybrsoft_FoundationAPI>("hybrsoftfoundationapi");
+var api = builder.AddDotnetProject(
+		"hybrsoftfoundationapi",
+		"../Hybrsoft.FoundationAPI/Hybrsoft.FoundationAPI.csproj");
 
 builder.Build().Run();
