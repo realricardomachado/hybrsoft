@@ -29,13 +29,25 @@ namespace Hybrsoft.EnterpriseManager.Services
 
 		public async Task InitializeAsync()
 		{
-			Countries = await GetCountriesAsync();
-			ScheduleTypes = await GetScheduleTypesAsync();
-			SubscriptionPlans = await GetSubscriptionPlansAsync();
-			SubscriptionStatuses = await GetSubscriptionStatusesAsync();
-			SubscriptionTypes = await GetSubscriptionTypesAsync();
-			RelativeTypes = await GetRelativeTypesAsync();
-			LostAndFoundStatuses = await GetLostAndFoundStatusesAsync();
+			SubscriptionStatuses = GetSubscriptionStatuses();
+			SubscriptionTypes = GetSubscriptionTypes();
+			LostAndFoundStatuses = GetLostAndFoundStatuses();
+
+			var countriesTask = GetCountriesAsync();
+			var relativeTypesTask = GetRelativeTypesAsync();
+			var scheduleTypesTask = GetScheduleTypesAsync();
+			var subscriptionPlansTask = GetSubscriptionPlansAsync();
+
+			await Task.WhenAll(
+				countriesTask,
+				relativeTypesTask,
+				scheduleTypesTask,
+				subscriptionPlansTask);
+
+			Countries = await countriesTask;
+			RelativeTypes = await relativeTypesTask;
+			ScheduleTypes = await scheduleTypesTask;
+			SubscriptionPlans = await subscriptionPlansTask;
 		}
 
 		/// <summary>
@@ -161,9 +173,8 @@ namespace Hybrsoft.EnterpriseManager.Services
 				.FirstOrDefault();
 		}
 
-		private async Task<IList<SubscriptionStatusModel>> GetSubscriptionStatusesAsync()
+		private IList<SubscriptionStatusModel> GetSubscriptionStatuses()
 		{
-			await Task.CompletedTask;
 			return [.. Enum.GetValues<SubscriptionStatus>()
 				.Select(r => new SubscriptionStatusModel
 				{
@@ -172,9 +183,8 @@ namespace Hybrsoft.EnterpriseManager.Services
 				})];
 		}
 
-		private static async Task<IList<SubscriptionTypeModel>> GetSubscriptionTypesAsync()
+		private static IList<SubscriptionTypeModel> GetSubscriptionTypes()
 		{
-			await Task.CompletedTask;
 			return [.. Enum.GetValues<SubscriptionType>()
 				.Select(r => new SubscriptionTypeModel
 				{
@@ -218,7 +228,7 @@ namespace Hybrsoft.EnterpriseManager.Services
 				.FirstOrDefault();
 		}
 
-		private async Task<IList<LostAndFoundStatusModel>> GetLostAndFoundStatusesAsync()
+		private IList<LostAndFoundStatusModel> GetLostAndFoundStatuses()
 		{
 			return [.. Enum.GetValues<LostAndFoundStatus>()
 				.Select(r => new LostAndFoundStatusModel
