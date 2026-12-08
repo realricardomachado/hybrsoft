@@ -27,14 +27,12 @@
 									   SelectedValuePath="LostAndFoundStatusID"
 									   DisplayMemberPath="DisplayName"
 									   SelectionChanged="FormComboBox_SelectionChanged" />
-				<controls:FormTextBox x:Uid="/UI/LostAndFoundDetailsUserControl_Description"
-									  Text="{x:Bind EditableItem.Description, Mode=TwoWay}"
-									  MaxLength="{x:Bind commons:FieldLengths.Description, Mode=OneTime}"
-									  controls:FluidGrid.ColumnSpan="2"
-									  AcceptsReturn="True"
-									  MaxHeight="{x:Bind commons:FieldHeights.DescriptionMax, Mode=OneTime}"
-									  MinHeight="{x:Bind commons:FieldHeights.DescriptionMin, Mode=OneTime}"
-									  TextWrapping="Wrap"/>
+				<controls:FormDescriptionBox x:Uid="/UI/LostAndFoundDetailsUserControl_Description"
+											 Text="{x:Bind EditableItem.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+											 MaxLength="{x:Bind commons:FieldLengths.Description, Mode=OneTime}"
+											 controls:FluidGrid.ColumnSpan="2"
+											 MaxHeight="{x:Bind commons:FieldHeights.DescriptionMax, Mode=OneTime}"
+											 MinHeight="{x:Bind commons:FieldHeights.DescriptionMin, Mode=OneTime}"/>
 				<controls:FormCalendarDatePicker x:Uid="/UI/LostAndFoundDetailsUserControl_DonationDate"
 												 Date="{x:Bind EditableItem.DonationDate, Mode=TwoWay}"
 												 Visibility="{x:Bind EditableItem.IsDonated, Mode=OneWay}"/>

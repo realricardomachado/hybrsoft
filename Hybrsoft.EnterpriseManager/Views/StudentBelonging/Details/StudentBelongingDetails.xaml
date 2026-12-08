@@ -19,14 +19,12 @@
 									  Text="{x:Bind EditableItem.DisplayName, Mode=TwoWay}"
 									  MaxLength="{x:Bind commons:FieldLengths.DisplayName, Mode=OneTime}"
 									  controls:FluidGrid.ColumnSpan="2"/>
-				<controls:FormTextBox x:Uid="/UI/StudentBelongingDetailsUserControl_Description"
-									  Text="{x:Bind EditableItem.Description, Mode=TwoWay}"
-									  MaxLength="{x:Bind commons:FieldLengths.Description, Mode=OneTime}"
-									  controls:FluidGrid.ColumnSpan="2"
-									  AcceptsReturn="True"
-									  MaxHeight="{x:Bind commons:FieldHeights.DescriptionMax, Mode=OneTime}"
-									  MinHeight="{x:Bind commons:FieldHeights.DescriptionMin, Mode=OneTime}"
-									  TextWrapping="Wrap"/>
+				<controls:FormDescriptionBox x:Uid="/UI/StudentBelongingDetailsUserControl_Description"
+											 Text="{x:Bind EditableItem.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+											 MaxLength="{x:Bind commons:FieldLengths.Description, Mode=OneTime}"
+											 controls:FluidGrid.ColumnSpan="2"
+											 MaxHeight="{x:Bind commons:FieldHeights.DescriptionMax, Mode=OneTime}"
+											 MinHeight="{x:Bind commons:FieldHeights.DescriptionMin, Mode=OneTime}"/>
 			</controls:FluidGrid>
 		</DataTemplate>
 	</UserControl.Resources>

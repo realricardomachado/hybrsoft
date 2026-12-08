@@ -24,14 +24,12 @@
 				<controls:FormTextBox x:Uid="/UI/PermissionDetailsUserControl_DisplayName"
 									  Text="{x:Bind EditableItem.DisplayName, Mode=TwoWay}"
 									  MaxLength="{x:Bind commons:FieldLengths.DisplayName, Mode=OneTime}"/>
-				<controls:FormTextBox x:Uid="/UI/PermissionDetailsUserControl_Description"
-									  Text="{x:Bind EditableItem.Description, Mode=TwoWay}"
-									  MaxLength="{x:Bind commons:FieldLengths.ShortDescription, Mode=OneTime}"
-									  controls:FluidGrid.ColumnSpan="2"
-									  AcceptsReturn="True"
-									  MaxHeight="{x:Bind commons:FieldHeights.DescriptionMax, Mode=OneTime}"
-									  MinHeight="{x:Bind commons:FieldHeights.DescriptionMin, Mode=OneTime}"
-									  TextWrapping="Wrap"/>
+				<controls:FormDescriptionBox x:Uid="/UI/PermissionDetailsUserControl_Description"
+											 Text="{x:Bind EditableItem.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+											 MaxLength="{x:Bind commons:FieldLengths.ShortDescription, Mode=OneTime}"
+											 controls:FluidGrid.ColumnSpan="2"
+											 MaxHeight="{x:Bind commons:FieldHeights.DescriptionMax, Mode=OneTime}"
+											 MinHeight="{x:Bind commons:FieldHeights.DescriptionMin, Mode=OneTime}"/>
 			</controls:FluidGrid>
 		</DataTemplate>
 	</UserControl.Resources>
