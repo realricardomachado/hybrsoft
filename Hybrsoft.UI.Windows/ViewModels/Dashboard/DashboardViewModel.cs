@@ -39,8 +39,10 @@ namespace Hybrsoft.UI.Windows.ViewModels
 		public async Task LoadAsync()
 		{
 			StartStatusMessage(StartTitle, StartMessage);
-			await LoadStudentsAsync();
-			await LoadLostAndFoundAsync();
+			var studentsTask = LoadStudentsAsync();
+			var lostAndFoundTask = LoadLostAndFoundAsync();
+
+			await Task.WhenAll(studentsTask, lostAndFoundTask);
 			EndStatusMessage(EndTitle, EndMessage);
 		}
 		public void Unload()
