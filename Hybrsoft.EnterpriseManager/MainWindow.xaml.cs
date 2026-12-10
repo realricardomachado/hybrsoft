@@ -4,6 +4,7 @@ using Hybrsoft.EnterpriseManager.Extensions;
 using Hybrsoft.EnterpriseManager.Services.Infrastructure;
 using Hybrsoft.EnterpriseManager.Tools;
 using Hybrsoft.EnterpriseManager.Views;
+using Hybrsoft.Enums; //Used with SKIP_LOGIN
 using Hybrsoft.UI.Windows.Infrastructure.Common;
 using Hybrsoft.UI.Windows.Models; //Used with SKIP_LOGIN
 using Hybrsoft.UI.Windows.Services; //Used with SKIP_LOGIN
@@ -48,17 +49,20 @@ namespace Hybrsoft.EnterpriseManager
 				UserInfo = await TryGetUserInfoAsync(args as IActivatedEventArgsWithUser)
 			};
 #if SKIP_LOGIN
-			var UserService = ServiceLocator.Current.GetService<IUserService>();
-			UserModel user = await UserService.GetUserByEmailAsync(shellArgs.UserInfo.AccountName);
+			var loginService = ServiceLocator.Current.GetService<ILoginService>();
+			loginService.IsAuthenticated = true;
+			var userService = ServiceLocator.Current.GetService<IUserService>();
+			UserModel user = await userService.GetUserByEmailAsync(shellArgs.UserInfo.AccountName);
 			if (user is not null)
 			{
 				AppSettings.Current.UserID = user.UserID;
-				var LookupTables = ServiceLocator.Current.GetService<ILookupTables>();
-				await LookupTables.LoadAfterLoginAsync();
+				AppSettings.Current.UserName = user.Email;
+				var logService = ServiceLocator.Current.GetService<ILogService>();
+				await logService.WriteAsync(LogType.Information, "Authentication", "Login", "User logged in", "Authentication bypassed with SKIP_LOGIN.");
+				var lookupTables = ServiceLocator.Current.GetService<ILookupTables>();
+				await lookupTables.LoadAfterLoginAsync();
 			}
 			rootFrame.Navigate(typeof(MainShellView), shellArgs);
-			var loginService = ServiceLocator.Current.GetService<ILoginService>();
-			loginService.IsAuthenticated = true;
 			await WaitForStartupViewInitializationAsync();
 #else
 			rootFrame.Navigate(typeof(LoginView), shellArgs);

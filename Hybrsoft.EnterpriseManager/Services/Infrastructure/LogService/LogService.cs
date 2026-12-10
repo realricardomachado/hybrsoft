@@ -7,7 +7,6 @@ using Hybrsoft.UI.Windows.Models;
 using Hybrsoft.UI.Windows.Services;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Hybrsoft.EnterpriseManager.Services.Infrastructure.LogService
@@ -35,7 +34,9 @@ namespace Hybrsoft.EnterpriseManager.Services.Infrastructure.LogService
 		}
 		public async Task WriteAsync(LogType type, string source, string action, string message, string description)
 		{
-			string user = AppSettings.Current.UserName ?? "App";
+			string user = AppSettings.Current.IsAuthenticated && !string.IsNullOrWhiteSpace(AppSettings.Current.UserName)
+				? AppSettings.Current.UserName
+				: "App";
 			string refinedDescription = description?.Length > _maxLength
 				? description[.._maxLength]
 				: description;

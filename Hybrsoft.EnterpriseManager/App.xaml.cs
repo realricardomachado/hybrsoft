@@ -4,8 +4,10 @@ using Hybrsoft.EnterpriseManager.Views.SplashScreen;
 using Hybrsoft.Enums;
 using Hybrsoft.UI.Windows.Services;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Windowing;
 using Microsoft.Windows.AppLifecycle;
 using System;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Windows.Graphics;
 
@@ -22,6 +24,8 @@ namespace Hybrsoft.EnterpriseManager
 		private Window m_window;
 		private ExtendedSplash splash_Screen;
 		private bool disposedValue;
+		private bool _closeLogInProgress;
+		private bool _allowWindowClose;
 		private const int SplashWindowWidth = 1024;
 		private const int SplashWindowHeight = 640;
 
@@ -83,6 +87,7 @@ namespace Hybrsoft.EnterpriseManager
 			await Startup.InitializeDatabaseAsync(progress);
 
 			m_window = new MainWindow(args);
+			m_window.AppWindow.Closing += OnClosing;
 			m_window.SetDefaultIcon();
 			var settingsService = ServiceLocator.Current.GetService<ISettingsService>();
 			m_window.SetWindowSize(settingsService.WindowSize, settingsService);
@@ -90,14 +95,39 @@ namespace Hybrsoft.EnterpriseManager
 			m_window.SetWindowMaximized(settingsService.IsWindowMaximized);
 			m_window.TrackWindowMaximizedState(settingsService);
 			m_window.Activate();
-			m_window.Closed += async (_, _) =>
-			{
-				var logService = ServiceLocator.Current.GetService<ILogService>();
-				await logService.WriteAsync(LogType.Information, "App", "Closing", "Application End", $"Application ended by '{AppSettings.Current.UserName}'.");
-			};
 
 			await ((MainWindow)m_window).InitializationTask;
 			splash_Screen.Close();
+		}
+
+		private async void OnClosing(AppWindow sender, AppWindowClosingEventArgs e)
+		{
+			if (_allowWindowClose)
+			{
+				return;
+			}
+
+			e.Cancel = true;
+			if (_closeLogInProgress)
+			{
+				return;
+			}
+
+			_closeLogInProgress = true;
+			try
+			{
+				var logService = ServiceLocator.Current.GetService<ILogService>();
+				await logService.WriteAsync(LogType.Information, "App", "Closing", "Application End", "Application ended.");
+			}
+			catch (Exception ex)
+			{
+				Debug.WriteLine($"Failed to write application shutdown log: {ex}");
+			}
+			finally
+			{
+				_allowWindowClose = true;
+				m_window.Close();
+			}
 		}
 
 		/// <summary>

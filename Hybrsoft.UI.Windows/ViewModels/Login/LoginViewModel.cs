@@ -106,14 +106,17 @@ namespace Hybrsoft.UI.Windows.ViewModels
 				result = await _loginService.SignInWithPasswordAsync(UserName, Password);
 				if (result.IsOk)
 				{
-					await LoadPermissionsAsync();
-					if (!await _loginService.IsWindowsHelloEnabledAsync(UserName))
-					{
-						await _loginService.TrySetupWindowsHelloAsync(UserName);
-					}
+					bool isWindowsHelloEnabled = await _loginService.IsWindowsHelloEnabledAsync(UserName);
 					// It can only be assigned to the settings after verification in IsWindowsHelloEnabledAsync.
 					// Where it will be detected in case the user entered at login is different from the last logged-in user.
 					_settingsService.UserName = UserName;
+					await LogService.WriteAsync(LogType.Information, "Authentication", "Login", "User logged in", "Authentication succeeded with password.");
+
+					await LoadPermissionsAsync();
+					if (!isWindowsHelloEnabled)
+					{
+						await _loginService.TrySetupWindowsHelloAsync(UserName);
+					}
 					await VerifyLicenseAsync();
 					await EnterApplication();
 					return;
@@ -129,6 +132,7 @@ namespace Hybrsoft.UI.Windows.ViewModels
 			var result = await _loginService.SignInWithWindowsHelloAsync();
 			if (result.IsOk)
 			{
+				await LogService.WriteAsync(LogType.Information, "Authentication", "Login", "User logged in", "Authentication succeeded with Windows Hello.");
 				await LoadPermissionsAsync();
 				await VerifyLicenseAsync();
 				await EnterApplication();

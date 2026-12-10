@@ -47,12 +47,12 @@ namespace Hybrsoft.EnterpriseManager.Controls
 			}
 		}
 
-		private void TitleBar_BackRequested(TitleBar sender, object args)
+		private async void TitleBar_BackRequested(TitleBar sender, object args)
 		{
 			if (_navigationService.CanLogoff)
 			{
 				var loginService = ServiceLocator.Current.GetService<ILoginService>();
-				loginService.Logoff();
+				await loginService.LogoffAsync();
 			}
 			if (_navigationService.CanGoBack)
 			{

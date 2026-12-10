@@ -33,6 +33,8 @@ namespace Hybrsoft.EnterpriseManager.Configuration
 			set => SettingsStore.Write(nameof(UserName), value);
 		}
 
+		public bool IsAuthenticated { get; set; }
+
 		public string WindowsHelloPublicKeyHint
 		{
 			get => SettingsStore.Read<string>(nameof(WindowsHelloPublicKeyHint));

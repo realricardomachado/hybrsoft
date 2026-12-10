@@ -13,6 +13,6 @@ namespace Hybrsoft.UI.Windows.Services
 		Task TrySetupWindowsHelloAsync(string userName);
 		Task<Result> SignInWithWindowsHelloAsync();
 
-		void Logoff();
+		Task LogoffAsync();
 	}
 }

@@ -117,7 +117,7 @@ namespace Hybrsoft.EnterpriseManager.Views
 			if (await dialogService.ShowAsync(title, content, "Ok", cancel))
 			{
 				var loginService = ServiceLocator.Current.GetService<ILoginService>();
-				loginService.Logoff();
+				await loginService.LogoffAsync();
 				while (Frame.CanGoBack)
 				{
 					Frame.GoBack();

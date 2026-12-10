@@ -23,7 +23,11 @@ namespace Hybrsoft.EnterpriseManager.Services.Infrastructure
 		private readonly ISettingsService _settingsService = settingsService;
 		private readonly ICommonServices _commonServices = commonServices;
 
-		public bool IsAuthenticated { get; set; } = false;
+		public bool IsAuthenticated
+		{
+			get => AppSettings.Current.IsAuthenticated;
+			set => AppSettings.Current.IsAuthenticated = value;
+		}
 
 		public async Task<bool> IsWindowsHelloEnabledAsync(string userName)
 		{
@@ -80,8 +84,12 @@ namespace Hybrsoft.EnterpriseManager.Services.Infrastructure
 			return Result.Error("Windows Hello", description3);
 		}
 
-		public void Logoff()
+		public async Task LogoffAsync()
 		{
+			if (IsAuthenticated)
+			{
+				await _commonServices.LogService.WriteAsync(LogType.Information, "Authentication", "Logout", "User logged out", "User ended the authenticated session.");
+			}
 			UpdateAuthenticationStatus(false);
 		}
 
