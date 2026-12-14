@@ -402,4 +402,16 @@
   <data name="ConnectionSetupViewModel_UnableToConnectToTheDatabase" xml:space="preserve">
     <value>Não foi possível conectar ao banco de dados.</value>
   </data>
+  <data name="CategoryListViewModel_ErrorLoadingCategories0" xml:space="preserve">
+    <value>Erro ao carregar Categorias: {0}</value>
+  </data>
+  <data name="CategoryListViewModel_ErrorDeleting0Categories1" xml:space="preserve">
+    <value>Erro ao excluir {0} Categorias: {1}</value>
+  </data>
+  <data name="CategoryDetailsViewModel_ErrorSavingCategory0" xml:space="preserve">
+    <value>Erro ao salvar Categoria: {0}</value>
+  </data>
+  <data name="CategoryDetailsViewModel_ErrorDeletingCategory0" xml:space="preserve">
+    <value>Erro ao excluir Categoria: {0}</value>
+  </data>
 </root>

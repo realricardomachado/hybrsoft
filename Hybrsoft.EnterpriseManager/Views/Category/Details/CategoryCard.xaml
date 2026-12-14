@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+	x:Class="Hybrsoft.EnterpriseManager.Views.CategoryCard"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<StackPanel Margin="12,6">
+			<TextBlock Style="{StaticResource CardSection}"
+					   x:Uid="/UI/GenericCardUserControl_General" />
+
+			<TextBlock Style="{StaticResource CardHeader}"
+					   x:Uid="/UI/CategoryCardUserControl_CategoryID" />
+			<TextBlock Style="{StaticResource CardText}" Text="{x:Bind Item.CategoryID, Mode=OneWay}" />
+
+			<TextBlock Style="{StaticResource CardHeader}"
+					   x:Uid="/UI/GenericCardUserControl_CreatedOn" />
+			<TextBlock Style="{StaticResource CardText}"
+					   Text="{x:Bind Item.CreatedOn, Mode=OneWay, Converter={StaticResource DateTimeFormatConverter}}" />
+
+			<TextBlock Style="{StaticResource CardHeader}"
+					   x:Uid="/UI/GenericCardUserControl_LastUpdate" />
+			<TextBlock Style="{StaticResource CardText}"
+					   Text="{x:Bind Item.LastModifiedOn, Mode=OneWay, Converter={StaticResource DateTimeFormatConverter}}" />
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

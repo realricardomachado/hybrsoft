@@ -78,6 +78,9 @@ namespace Hybrsoft.EnterpriseManager.Configuration
 			NavigationService.Register<SubscriptionsViewModel, SubscriptionsView>();
 			NavigationService.Register<SubscriptionDetailsViewModel, SubscriptionView>();
 
+			NavigationService.Register<CategoriesViewModel, CategoriesView>();
+			NavigationService.Register<CategoryDetailsViewModel, CategoryView>();
+
 			NavigationService.Register<PermissionsViewModel, PermissionsView>();
 			NavigationService.Register<PermissionDetailsViewModel, PermissionView>();
 

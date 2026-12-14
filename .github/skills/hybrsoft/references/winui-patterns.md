@@ -259,6 +259,12 @@ When adding a custom control:
 
 Register ViewModel/View pairs in `Startup.ConfigureNavigation()`.
 
+For each new menu feature, also add its ViewModel to `NavigationService.GetTypeViewModelByName()` and handle the selection in `MainShellViewModel`; pass the expected list args when navigating. Missing a ViewModel-name mapping can throw while building the navigation tree, leaving menu entries unloaded.
+
+Register feature services and ViewModels in `ServiceLocator`. Keep navigation, DI, and authorization registrations in sync.
+
+Add list and detail ViewModels to the appropriate per-feature branch in `AuthorizationService.CanAccessViewModel()`. Records features normally require their own reader permission and may allow `SecurityAdministration` as an override. Keep the final admin-only fallback for Administration-level menu entries and explicitly administrative features.
+
 Desktop DI conventions:
 
 - singleton: settings, lookup tables and shared feature services;
@@ -275,3 +281,7 @@ API conventions:
 Use `IResourceService`, `ResourceFiles`, `.resw` files and `x:Uid`.
 
 Localized files already exist in `pt-BR` and `en-US` under `Strings`.
+
+- Add every new visible string to both locale resource files; do not hard-code labels, status text, confirmations, errors, or warnings in XAML/ViewModels.
+- Keep resource keys consistent with the consuming ViewModel type and `ResourceFiles` category, and keep each XAML `x:Uid` aligned with its UI resource key/property.
+- After editing `.resw`, parse/validate the XML and build the WinUI project to catch resource/XAML integration errors.

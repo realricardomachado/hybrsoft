@@ -231,4 +231,10 @@
   <data name="SettingsViewModel_ConnectionSuccessfullyChanged" xml:space="preserve">
     <value>Conexão Alterada com Sucesso.</value>
   </data>
+  <data name="CategoryDetailsViewModel_ThisCategoryHasBeenModifiedExternally" xml:space="preserve">
+    <value>Esta categoria foi modificada externamente.</value>
+  </data>
+  <data name="CategoryDetailsViewModel_ThisCategoryHasBeenDeletedExternally" xml:space="preserve">
+    <value>Esta categoria foi excluída externamente.</value>
+  </data>
 </root>

@@ -402,4 +402,16 @@
   <data name="ConnectionSetupViewModel_UnableToConnectToTheDatabase" xml:space="preserve">
     <value>Unable to connect to the database.</value>
   </data>
+  <data name="CategoryListViewModel_ErrorLoadingCategories0" xml:space="preserve">
+    <value>Error loading Categories: {0}</value>
+  </data>
+  <data name="CategoryListViewModel_ErrorDeleting0Categories1" xml:space="preserve">
+    <value>Error deleting {0} Categories: {1}</value>
+  </data>
+  <data name="CategoryDetailsViewModel_ErrorSavingCategory0" xml:space="preserve">
+    <value>Error saving Category: {0}</value>
+  </data>
+  <data name="CategoryDetailsViewModel_ErrorDeletingCategory0" xml:space="preserve">
+    <value>Error deleting Category: {0}</value>
+  </data>
 </root>

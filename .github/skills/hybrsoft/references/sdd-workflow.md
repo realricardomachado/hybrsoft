@@ -85,3 +85,5 @@ It is not required for spelling fixes, purely cosmetic adjustments or small beha
 - Update acceptance criteria if requirements change.
 - Record build/test/manual-validation evidence.
 - Record limitations and unresolved issues.
+- Keep completed feature `spec.md`, `plan.md`, and `tasks.md` as versioned project documentation when the feature uses full SDD; mark manual validation and deployment outcomes accurately rather than leaving stale "pending" status.
+- When the user confirms end-to-end manual validation or database publication, record that as user-reported evidence and distinguish it from validation performed by the coding agent.

@@ -37,6 +37,7 @@ namespace Hybrsoft.EnterpriseManager.Configuration
 			serviceCollection.AddSingleton<ICompanyService, CompanyService>();
 			serviceCollection.AddSingleton<ICompanyUserService, CompanyUserService>();
 			serviceCollection.AddSingleton<ISubscriptionService, SubscriptionService>();
+			serviceCollection.AddSingleton<ICategoryService, CategoryService>();
 			serviceCollection.AddSingleton<IPermissionService, PermissionService>();
 			serviceCollection.AddSingleton<IRoleService, RoleService>();
 			serviceCollection.AddSingleton<IRolePermissionService, RolePermissionService>();
@@ -109,6 +110,9 @@ namespace Hybrsoft.EnterpriseManager.Configuration
 
 			serviceCollection.AddTransient<SubscriptionsViewModel>();
 			serviceCollection.AddTransient<SubscriptionDetailsViewModel>();
+
+			serviceCollection.AddTransient<CategoriesViewModel>();
+			serviceCollection.AddTransient<CategoryDetailsViewModel>();
 
 			serviceCollection.AddTransient<PermissionsViewModel>();
 			serviceCollection.AddTransient<PermissionDetailsViewModel>();

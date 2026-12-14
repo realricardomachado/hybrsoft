@@ -28,6 +28,13 @@ namespace Hybrsoft.Infrastructure.DataServices
 		Task<int> CreateAppLogEmbeddingAsync(AppLogEmbedding entity);
 		Task<int> UpdateAppLogEmbeddingsAsync(IEnumerable<AppLogEmbedding> entities);
 
+		Task<Category> GetCategoryAsync(long id);
+		Task<IList<Category>> GetCategoriesAsync(int skip, int take, DataRequest<Category> request);
+		Task<IList<Category>> GetCategoryKeysAsync(int skip, int take, DataRequest<Category> request);
+		Task<int> GetCategoriesCountAsync(DataRequest<Category> request);
+		Task<int> UpdateCategoryAsync(Category entity);
+		Task<int> DeleteCategoriesAsync(params Category[] entities);
+
 		Task<Company> GetCompanyAsync(long id);
 		Task<IList<Company>> GetCompaniesAsync(int skip, int take, DataRequest<Company> request);
 		Task<IList<Company>> GetCompanyKeysAsync(int skip, int take, DataRequest<Company> request);

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+	x:Class="Hybrsoft.EnterpriseManager.Views.CategoryView"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:controls="using:Hybrsoft.EnterpriseManager.Controls"
+	xmlns:views="using:Hybrsoft.EnterpriseManager.Views">
+
+	<Grid>
+		<controls:WindowTitle Title="{x:Bind ViewModel.Title, Mode=OneWay}" />
+		<controls:Section IsEnabled="{x:Bind ViewModel.IsEnabled, Mode=OneWay}"
+						  Style="{StaticResource DetailsViewSection}">
+			<views:CategoryDetails x:Name="details" ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+		</controls:Section>
+	</Grid>
+</Page>

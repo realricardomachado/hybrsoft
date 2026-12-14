@@ -1161,4 +1161,37 @@
   <data name="ConnectionSetupView_TrustServerCertificateToggle.Header" xml:space="preserve">
     <value>Trust server certificate</value>
   </data>
+  <data name="CategoryListViewModel_Prefix" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="NavigationItem_Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="CategoryListUserControl_New.NewLabel" xml:space="preserve">
+    <value>New Category</value>
+  </data>
+  <data name="CategoryListUserControl_ColumnHeaderCategoryID.Text" xml:space="preserve">
+    <value>Category ID</value>
+  </data>
+  <data name="CategoryListUserControl_ColumnHeaderName.Text" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CategoryListUserControl_ColumnHeaderDescription.Text" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="CategoryDetailsViewModel_TitleNew" xml:space="preserve">
+    <value>New Category</value>
+  </data>
+  <data name="CategoryCardUserControl_CategoryID.Text" xml:space="preserve">
+    <value>Category ID</value>
+  </data>
+  <data name="CategoryDetailsUserControl_Information.Text" xml:space="preserve">
+    <value>Category Information</value>
+  </data>
+  <data name="CategoryDetailsUserControl_Name.Header" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CategoryDetailsUserControl_Description.Header" xml:space="preserve">
+    <value>Description</value>
+  </data>
 </root>

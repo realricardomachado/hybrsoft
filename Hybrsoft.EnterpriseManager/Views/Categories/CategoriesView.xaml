@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+	x:Class="Hybrsoft.EnterpriseManager.Views.CategoriesView"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:controls="using:Hybrsoft.EnterpriseManager.Controls"
+	xmlns:views="using:Hybrsoft.EnterpriseManager.Views">
+
+	<UserControl.Resources>
+		<DataTemplate x:Key="ListHeaderTemplate">
+			<StackPanel Margin="6,4,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+				<TextBlock Text="{Binding}" FontSize="18"
+						   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+			</StackPanel>
+		</DataTemplate>
+	</UserControl.Resources>
+
+	<Grid>
+		<controls:WindowTitle Prefix="{x:Bind ViewModel.CategoryList.Prefix, Mode=OneWay}"
+							  Title="{x:Bind ViewModel.CategoryList.Title, Mode=OneWay}" />
+
+		<Grid Grid.RowSpan="{x:Bind GetRowSpan(ViewModel.CategoryList.IsMultipleSelection), Mode=OneWay}">
+			<controls:Section Prefix="{x:Bind ViewModel.CategoryList.Prefix, Mode=OneWay}"
+							  Header="{x:Bind ViewModel.CategoryList.Title, Mode=OneWay}"
+							  HeaderTemplate="{StaticResource ListHeaderTemplate}"
+							  HeaderButtonGlyph="&#xE8A7;"
+							  HeaderButtonClick="OpenInNewView"
+							  IsButtonVisible="{x:Bind ViewModel.IsMainView}">
+				<views:CategoryList ViewModel="{x:Bind ViewModel.CategoryList}" />
+			</controls:Section>
+		</Grid>
+	</Grid>
+</Page>

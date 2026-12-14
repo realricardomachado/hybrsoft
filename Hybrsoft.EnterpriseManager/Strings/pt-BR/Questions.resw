@@ -228,4 +228,10 @@
   <data name="UserRoleListViewModel_AreYouSureYouWantToDeleteSelectedUserRoles" xml:space="preserve">
     <value>Tem certeza de que deseja excluir as funções de usuário selecionadas?</value>
   </data>
+  <data name="CategoryDetailsViewModel_AreYouSureYouWantToDeleteCurrentCategory" xml:space="preserve">
+    <value>Tem certeza de que deseja excluir a categoria atual?</value>
+  </data>
+  <data name="CategoryListViewModel_AreYouSureYouWantToDeleteSelectedCategories" xml:space="preserve">
+    <value>Tem certeza de que deseja excluir as categorias selecionadas?</value>
+  </data>
 </root>

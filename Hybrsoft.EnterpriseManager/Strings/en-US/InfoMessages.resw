@@ -603,4 +603,28 @@
   <data name="ConnectionSetupViewModel_MissingSqlFields" xml:space="preserve">
     <value>Enter the server, database, user name, and password.</value>
   </data>
+  <data name="CategoryListViewModel_LoadingCategories" xml:space="preserve">
+    <value>Loading categories...</value>
+  </data>
+  <data name="CategoryListViewModel_CategoriesLoaded" xml:space="preserve">
+    <value>Categories loaded</value>
+  </data>
+  <data name="CategoryListViewModel_Deleting0Categories" xml:space="preserve">
+    <value>Deleting {0} categories...</value>
+  </data>
+  <data name="CategoryListViewModel_0CategoriesDeleted" xml:space="preserve">
+    <value>{0} categories deleted</value>
+  </data>
+  <data name="CategoryDetailsViewModel_SavingCategory" xml:space="preserve">
+    <value>Saving category...</value>
+  </data>
+  <data name="CategoryDetailsViewModel_CategorySaved" xml:space="preserve">
+    <value>Category saved</value>
+  </data>
+  <data name="CategoryDetailsViewModel_DeletingCategory" xml:space="preserve">
+    <value>Deleting category...</value>
+  </data>
+  <data name="CategoryDetailsViewModel_CategoryDeleted" xml:space="preserve">
+    <value>Category deleted</value>
+  </data>
 </root>

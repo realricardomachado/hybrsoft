@@ -20,5 +20,6 @@
 		CompanyEditor,
 		SubscriptionReader,
 		SubscriptionEditor,
+		CategoryReader,
 	}
 }

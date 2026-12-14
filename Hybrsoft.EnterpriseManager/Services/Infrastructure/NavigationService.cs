@@ -156,6 +156,7 @@ namespace Hybrsoft.EnterpriseManager.Services
 			nameof(LostAndFoundsViewModel) => typeof(LostAndFoundsViewModel),
 			nameof(CompaniesViewModel) => typeof(CompaniesViewModel),
 			nameof(SubscriptionsViewModel) => typeof(SubscriptionsViewModel),
+			nameof(CategoriesViewModel) => typeof(CategoriesViewModel),
 			nameof(PermissionsViewModel) => typeof(PermissionsViewModel),
 			nameof(RolesViewModel) => typeof(RolesViewModel),
 			nameof(UsersViewModel) => typeof(UsersViewModel),

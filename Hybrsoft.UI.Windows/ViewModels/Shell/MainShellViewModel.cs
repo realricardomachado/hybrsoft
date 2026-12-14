@@ -105,6 +105,9 @@ namespace Hybrsoft.UI.Windows.ViewModels
 				case nameof(SubscriptionsViewModel):
 					NavigationService.Navigate(viewModel, new SubscriptionListArgs());
 					break;
+				case nameof(CategoriesViewModel):
+					NavigationService.Navigate(viewModel, new CategoryListArgs());
+					break;
 				case nameof(PermissionsViewModel):
 					NavigationService.Navigate(viewModel, new PermissionListArgs());
 					break;

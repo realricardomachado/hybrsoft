@@ -67,6 +67,11 @@ namespace Hybrsoft.EnterpriseManager.Services.Infrastructure
 			{
 				return hasSecurityAdministration || HasPermission(Permissions.SubscriptionReader);
 			}
+			if (viewModel == typeof(CategoriesViewModel)
+				|| viewModel == typeof(CategoryDetailsViewModel))
+			{
+				return hasSecurityAdministration || HasPermission(Permissions.CategoryReader);
+			}
 
 			return (viewModel == typeof(PermissionsViewModel)
 				|| viewModel == typeof(PermissionDetailsViewModel)
@@ -94,6 +99,7 @@ namespace Hybrsoft.EnterpriseManager.Services.Infrastructure
 				typeof(LostAndFoundsViewModel),
 				typeof(CompaniesViewModel),
 				typeof(SubscriptionsViewModel),
+				typeof(CategoriesViewModel),
 				typeof(PermissionsViewModel),
 				typeof(RolesViewModel),
 				typeof(UsersViewModel),

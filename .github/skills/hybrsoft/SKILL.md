@@ -33,6 +33,8 @@ Use this skill at the start of every task in the Hybrsoft repository.
 7. Validate build and behavior.
 8. Update SDD artifacts when decisions or task status change.
 
+For menu-backed CRUD features, verify the full registration path: DI, `Startup.ConfigureNavigation()`, `NavigationService.GetTypeViewModelByName()`, `MainShellViewModel` selection routing, and `AuthorizationService` permission checks. See `references/architecture.md` and `references/winui-patterns.md`.
+
 ## References
 
 - `references/architecture.md`: project dependencies and startup flow.

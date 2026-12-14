@@ -49,6 +49,22 @@ Keep startup work in the existing startup and async phases rather than in View c
 - **VirtualCollections**: load ranges on demand for `DataList` and `DataGrid`.
 - **Infrastructure**: common injected services and ViewModel base classes.
 
+## Desktop Navigation and Authorization
+
+Navigation is configured across a few coordinated points:
+
+- Register every ViewModel/View pair in `Startup.ConfigureNavigation()`.
+- Register feature services and ViewModels in `ServiceLocator`.
+- `NavigationService.GetTypeViewModelByName()` resolves the string stored in `NavigationItem.ViewModel`. Add every new menu ViewModel to this switch; an unknown name throws and can prevent the menu tree from loading.
+- `MainShellViewModel` routes menu selections by ViewModel name. List pages that need state should receive their list args here.
+
+Authorization must reflect the menu's responsibility:
+
+- `AuthorizationService.CanAccessViewModel()` groups each feature's list and detail ViewModels and checks its reader permission, normally allowing `SecurityAdministration` as an override.
+- The final administrative fallback is for entries under the Administration menu (level `99.0.0`) and explicitly administrative features such as App Logs. Do not put ordinary Records features there.
+- Add accessible list ViewModels to `GetDefaultAccessibleViewModel()` so initial navigation follows the same permission checks.
+- Add the permission name to `Hybrsoft.Enums.Permissions`. Create/seed the matching `Universal.Permission` record according to the product's permission-management and deployment workflow; do not assume every permission belongs in an initialization script.
+
 ## Data Layers
 
 There are two DbContexts:
